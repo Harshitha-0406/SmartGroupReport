@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Smart Group Report</title>
+
+<!-- PWA SETTINGS -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SmartReport">
 
 <style>
 * {
@@ -27,74 +36,6 @@ body {
     background: var(--light);
     color: var(--text);
 }
-
-/* WELCOME PAGE */
-
-#welcomePage {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #081426, #102b48);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    text-align: center;
-    color: white;
-}
-
-.welcome-content {
-    max-width: 500px;
-}
-
-.logo {
-    width: 100px;
-    height: 100px;
-    background: white;
-    border-radius: 25px;
-    margin: 0 auto 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.logo svg {
-    width: 65px;
-    height: 65px;
-}
-
-.welcome-content h1 {
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-.welcome-content .tagline {
-    color: #5eead4;
-    font-size: 15px;
-    letter-spacing: 2px;
-    margin-bottom: 22px;
-}
-
-.welcome-content p {
-    color: #d1dce8;
-    line-height: 1.7;
-    margin-bottom: 30px;
-}
-
-.get-started {
-    border: none;
-    background: var(--teal);
-    color: white;
-    padding: 15px 38px;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.get-started:hover {
-    background: #0f766e;
-}
-
-/* MAIN APPLICATION */
 
 #mainApp {
     display: none;
@@ -127,6 +68,7 @@ nav {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
+    align-items: center;
 }
 
 nav a {
@@ -159,8 +101,6 @@ nav a:hover {
     color: var(--muted);
 }
 
-/* STATISTICS */
-
 .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -186,8 +126,6 @@ nav a:hover {
     font-weight: bold;
     color: var(--teal);
 }
-
-/* SECTIONS */
 
 .section {
     background: white;
@@ -236,16 +174,6 @@ input[type="file"] {
     background: #0f766e;
 }
 
-.btn-secondary {
-    background: var(--navy);
-}
-
-.btn-secondary:hover {
-    background: #18365c;
-}
-
-/* REPORTS */
-
 .report-card {
     border: 1px solid #e4eaf0;
     padding: 18px;
@@ -268,8 +196,6 @@ input[type="file"] {
     font-size: 13px;
     line-height: 1.6;
 }
-
-/* MESSAGE REVIEW */
 
 .message-card {
     border: 1px solid #e2e8f0;
@@ -298,8 +224,6 @@ input[type="file"] {
     margin-top: 8px;
 }
 
-/* FOOTER */
-
 footer {
     text-align: center;
     background: var(--navy);
@@ -314,11 +238,85 @@ footer {
     padding: 25px;
 }
 
-@media(max-width: 600px) {
-    .welcome-content h1 {
-        font-size: 27px;
-    }
+.auth-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(135deg,#081426,#102b48);
+}
 
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    padding: 34px;
+    border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.2);
+}
+
+.auth-card h1 {
+    color: #0b1830;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.auth-sub {
+    color: #718096;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.auth-card label {
+    display: block;
+    font-weight: 600;
+    margin: 14px 0 7px;
+    color: #243247;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 22px;
+    border: 0;
+    background: #0d9488;
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 20px;
+    color: #64748b;
+}
+
+.auth-links a {
+    color: #0d9488;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-alert {
+    background: #fff1f2;
+    color: #9f1239;
+    padding: 11px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+@media(max-width: 600px) {
     .header-content {
         flex-direction: column;
         align-items: flex-start;
@@ -344,45 +342,94 @@ footer {
 </head>
 
 <body>
-<style>
-.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#081426,#102b48)}
-.auth-card{width:100%;max-width:460px;background:#fff;padding:34px;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.2)}
-.auth-card h1{color:#0b1830;font-size:28px;margin-bottom:8px}.auth-sub{color:#718096;margin-bottom:24px;line-height:1.5}
-.auth-card label{display:block;font-weight:600;margin:14px 0 7px;color:#243247}.auth-card input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-.auth-submit{width:100%;margin-top:22px;border:0;background:#0d9488;color:white;padding:13px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-.auth-links{text-align:center;margin-top:20px;color:#64748b}.auth-links a{color:#0d9488;font-weight:bold;text-decoration:none}.auth-alert{background:#fff1f2;color:#9f1239;padding:11px;border-radius:8px;margin-bottom:12px}
-</style>
+
 {% if not session.get('user_id') %}
+
 <div class="auth-wrap">
-  <div class="auth-card">
-    <h1>{% if auth_mode == 'signup' %}Create Your Account{% else %}Welcome Back!{% endif %}</h1>
-    <p class="auth-sub">Smart Group Report — Analyze • Organize • Export</p>
-    {% with notices = get_flashed_messages() %}
-      {% for notice in notices %}<div class="auth-alert">{{ notice }}</div>{% endfor %}
-    {% endwith %}
-    {% if auth_mode == 'signup' %}
-      <form method="POST" action="{{ url_for('signup') }}">
-        <label>Full Name</label><input type="text" name="full_name" autocomplete="name" required>
-        <label>Email Address</label><input type="email" name="email" autocomplete="email" required>
-        <label>Mobile Number</label><input type="tel" name="mobile" autocomplete="tel" required>
-        <label>Password</label><input type="password" name="password" minlength="8" autocomplete="new-password" required>
-        <label>Confirm Password</label><input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required>
-        <button class="auth-submit" type="submit">Create Account</button>
-      </form>
-      <div class="auth-links">Already have an account? <a href="{{ url_for('login') }}">Login</a></div>
-    {% else %}
-      <form method="POST" action="{{ url_for('login') }}">
-        <label>Email Address</label><input type="email" name="email" autocomplete="email" required>
-        <label>Password</label><input type="password" name="password" autocomplete="current-password" required>
-        <div style="text-align:right;margin-top:12px;"><a href="{{ url_for('forgot_password') }}" style="color:#0d9488;text-decoration:none;font-size:14px;">Forgot Password?</a></div>
-        <button class="auth-submit" type="submit">Login</button>
-      </form>
-      <div class="auth-links">Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a></div>
-    {% endif %}
-  </div>
+    <div class="auth-card">
+
+        <h1>
+            {% if auth_mode == 'signup' %}
+                Create Your Account
+            {% else %}
+                Welcome Back!
+            {% endif %}
+        </h1>
+
+        <p class="auth-sub">
+            Smart Group Report — Analyze • Organize • Export
+        </p>
+
+        {% with notices = get_flashed_messages() %}
+            {% for notice in notices %}
+                <div class="auth-alert">{{ notice }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if auth_mode == 'signup' %}
+
+        <form method="POST" action="{{ url_for('signup') }}">
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" autocomplete="name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" autocomplete="email" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" name="mobile" autocomplete="tel" required>
+
+            <label>Password</label>
+            <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required>
+
+            <button class="auth-submit" type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="auth-links">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+
+        {% else %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label>Email Address</label>
+            <input type="email" name="email" autocomplete="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" autocomplete="current-password" required>
+
+            <div style="text-align:right;margin-top:12px;">
+                <a href="{{ url_for('forgot_password') }}"
+                   style="color:#0d9488;text-decoration:none;font-size:14px;">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button class="auth-submit" type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="auth-links">
+            Don't have an account?
+            <a href="{{ url_for('signup') }}">Sign Up</a>
+        </div>
+
+        {% endif %}
+
+    </div>
 </div>
+
 {% else %}
-<!-- MAIN APPLICATION -->
 
 <div id="mainApp" style="display:block;">
 
@@ -398,25 +445,31 @@ footer {
             <a href="#upload">Upload</a>
             <a href="#reports">Reports</a>
             <a href="#review">Review</a>
-            <span style="color:#cbd5e1;">Hi, {{ session.get('user_name', 'User') }}</span>
+
+            <span style="color:#cbd5e1;">
+                Hi, {{ session.get('user_name', 'User') }}
+            </span>
+
             <form action="{{ url_for('logout') }}" method="POST" style="display:inline;">
-                <button type="submit" class="btn" style="padding:7px 12px;background:#dc2626;">Logout</button>
+                <button type="submit" class="btn"
+                        style="padding:7px 12px;background:#dc2626;">
+                    Logout
+                </button>
             </form>
         </nav>
 
     </div>
 </header>
 
-
 <div class="container">
 
     {% with notices = get_flashed_messages() %}
-      {% for notice in notices %}
-        <div style="background:#e0f2fe;color:#075985;padding:12px 16px;border-radius:8px;margin-bottom:15px;">{{ notice }}</div>
-      {% endfor %}
+        {% for notice in notices %}
+            <div style="background:#e0f2fe;color:#075985;padding:12px 16px;border-radius:8px;margin-bottom:15px;">
+                {{ notice }}
+            </div>
+        {% endfor %}
     {% endwith %}
-
-    <!-- DASHBOARD -->
 
     <section id="dashboard">
 
@@ -454,14 +507,11 @@ footer {
 
     </section>
 
-
-    <!-- UPLOAD SECTION -->
-
     <section class="section" id="upload">
 
         <h3>Import WhatsApp Messages</h3>
 
-        <p style="color:#718096; margin-bottom:18px;">
+        <p style="color:#718096;margin-bottom:18px;">
             Paste your WhatsApp messages or upload an exported TXT file.
         </p>
 
@@ -471,18 +521,12 @@ footer {
 
             <label><strong>Paste WhatsApp Messages</strong></label>
 
-            <textarea
-                name="pasted_text"
-                placeholder="Paste your WhatsApp messages here..."
-            ></textarea>
+            <textarea name="pasted_text"
+                      placeholder="Paste your WhatsApp messages here..."></textarea>
 
             <label><strong>Upload WhatsApp TXT File</strong></label>
 
-            <input
-                type="file"
-                name="chat_file"
-                accept=".txt"
-            >
+            <input type="file" name="chat_file" accept=".txt">
 
             <button type="submit" class="btn">
                 Import Messages
@@ -491,9 +535,6 @@ footer {
         </form>
 
     </section>
-
-
-    <!-- REPORTS SECTION -->
 
     <section class="section" id="reports">
 
@@ -509,25 +550,10 @@ footer {
 
                         <h4>Import Report {{ loop.index }}</h4>
 
-                        <p>
-                            Important Messages:
-                            {{ batch.important_count }}
-                        </p>
-
-                        <p>
-                            Total Messages Read:
-                            {{ batch.total_read }}
-                        </p>
-
-                        <p>
-                            Imported At:
-                            {{ batch.import_at }}
-                        </p>
-
-                        <p>
-                            Report Generated:
-                            {{ batch.report_generated_at }}
-                        </p>
+                        <p>Important Messages: {{ batch.important_count }}</p>
+                        <p>Total Messages Read: {{ batch.total_read }}</p>
+                        <p>Imported At: {{ batch.import_at }}</p>
+                        <p>Report Generated: {{ batch.report_generated_at }}</p>
 
                     </div>
 
@@ -552,9 +578,6 @@ footer {
 
     </section>
 
-
-    <!-- REVIEW SECTION -->
-
     <section class="section" id="review">
 
         <h3>Important Messages Review</h3>
@@ -576,10 +599,6 @@ footer {
 
                     <p class="message-meta">
                         Date: {{ message.message_date }}
-                    </p>
-
-                    <p class="message-meta">
-                        Time: 
                     </p>
 
                     <p class="message-meta">
@@ -606,29 +625,28 @@ footer {
 
 </div>
 
-
 <footer>
     Smart Group Report | Analyze • Organize • Export
 </footer>
 
 </div>
 
+{% endif %}
 
+<!-- REGISTER SERVICE WORKER -->
 <script>
-
-function startApp() {
-
-    document.getElementById("welcomePage").style.display = "none";
-
-    document.getElementById("mainApp").style.display = "block";
-
-    window.scrollTo(0, 0);
-
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js")
+            .then(function (registration) {
+                console.log("PWA service worker registered.");
+            })
+            .catch(function (error) {
+                console.log("Service worker registration failed:", error);
+            });
+    });
 }
-
 </script>
 
-
-{% endif %}
 </body>
 </html>
