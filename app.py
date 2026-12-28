@@ -25,14 +25,18 @@ from openpyxl.utils import get_column_letter
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(APP_DIR, "messages.db")
 UPLOAD_DIR = os.path.join(APP_DIR, "uploads")
+STATIC_DIR = os.path.join(APP_DIR, "static")
 
 os.makedirs(UPLOAD_DIR, exist_ok=True)
+os.makedirs(STATIC_DIR, exist_ok=True)
 
 app = Flask(__name__)
+
 app.secret_key = os.environ.get(
     "SECRET_KEY",
     "smart-group-report-change-this-secret"
 )
+
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 
@@ -84,8 +88,52 @@ def init_db():
     conn.close()
 
 
-# Important: Runs when Render loads the app through Gunicorn.
 init_db()
+
+
+# ---------------- PWA ROUTES ----------------
+
+@app.route("/manifest.json")
+def manifest():
+    response = app.send_static_file("manifest.json")
+    response.headers["Content-Type"] = "application/manifest+json"
+    return response
+
+
+@app.route("/service-worker.js")
+def service_worker():
+    response = app.send_static_file("service-worker.js")
+    response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Content-Type"] = "application/javascript"
+    return response
+
+
+# ---------------- PWA HTML SETTINGS ----------------
+
+PWA_HEAD = """
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SmartReport">
+"""
+
+PWA_SCRIPT = """
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js")
+            .then(function (registration) {
+                console.log("PWA service worker registered.");
+            })
+            .catch(function (error) {
+                console.log("Service worker registration failed:", error);
+            });
+    });
+}
+</script>
+"""
 
 
 # ---------------- LOGIN PROTECTION ----------------
@@ -209,12 +257,14 @@ BASE_STYLE = """
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #f1f5f9;
     color: #1e293b;
 }
+
 .navbar {
     background: #0f766e;
     color: white;
@@ -225,16 +275,19 @@ body {
     flex-wrap: wrap;
     gap: 12px;
 }
+
 .navbar a {
     color: white;
     text-decoration: none;
     margin-left: 15px;
 }
+
 .container {
     max-width: 1100px;
     margin: 30px auto;
     padding: 20px;
 }
+
 .card {
     background: white;
     border-radius: 12px;
@@ -242,6 +295,7 @@ body {
     margin-bottom: 20px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
 }
+
 input, textarea {
     width: 100%;
     padding: 12px;
@@ -250,10 +304,12 @@ input, textarea {
     border-radius: 7px;
     font-size: 15px;
 }
+
 textarea {
     min-height: 180px;
     resize: vertical;
 }
+
 button, .btn {
     background: #0f766e;
     color: white;
@@ -265,57 +321,70 @@ button, .btn {
     display: inline-block;
     font-size: 14px;
 }
+
 button:hover, .btn:hover {
     background: #115e59;
 }
+
 .danger {
     background: #dc2626;
 }
+
 .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 15px;
 }
+
 .stat {
     background: #e0f2fe;
     border-radius: 10px;
     padding: 20px;
 }
+
 .stat h2 {
     margin: 5px 0;
     color: #0f766e;
 }
+
 table {
     width: 100%;
     border-collapse: collapse;
 }
+
 th, td {
     text-align: left;
     padding: 12px;
     border-bottom: 1px solid #e2e8f0;
 }
+
 th {
     background: #f8fafc;
 }
+
 .message {
     padding: 12px;
     margin-bottom: 10px;
     border-radius: 7px;
     background: #dcfce7;
 }
+
 .auth {
     max-width: 430px;
     margin: 65px auto;
 }
+
 .small {
     color: #64748b;
     font-size: 13px;
 }
+
 @media(max-width:600px) {
     .container {
         margin: 10px auto;
         padding: 12px;
     }
+
     th, td {
         padding: 8px;
         font-size: 12px;
@@ -333,11 +402,12 @@ LOGIN_HTML = """
 <head>
 <title>Login - Smart Group Report</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-""" + BASE_STYLE + """
+""" + PWA_HEAD + BASE_STYLE + """
 </head>
 <body>
 
 <div class="auth card">
+
     <h1>Smart Group Report</h1>
     <h3>Login to your account</h3>
 
@@ -348,6 +418,7 @@ LOGIN_HTML = """
     {% endwith %}
 
     <form method="POST">
+
         <label>Email</label>
         <input type="email" name="email" required>
 
@@ -355,12 +426,15 @@ LOGIN_HTML = """
         <input type="password" name="password" required>
 
         <button type="submit">Login</button>
+
     </form>
 
     <p>Don't have an account?
     <a href="{{ url_for('signup') }}">Create Account</a></p>
+
 </div>
 
+""" + PWA_SCRIPT + """
 </body>
 </html>
 """
@@ -374,11 +448,12 @@ SIGNUP_HTML = """
 <head>
 <title>Signup - Smart Group Report</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-""" + BASE_STYLE + """
+""" + PWA_HEAD + BASE_STYLE + """
 </head>
 <body>
 
 <div class="auth card">
+
     <h1>Smart Group Report</h1>
     <h3>Create your account</h3>
 
@@ -389,6 +464,7 @@ SIGNUP_HTML = """
     {% endwith %}
 
     <form method="POST">
+
         <label>Full Name</label>
         <input type="text" name="name" required>
 
@@ -399,12 +475,15 @@ SIGNUP_HTML = """
         <input type="password" name="password" minlength="6" required>
 
         <button type="submit">Sign Up</button>
+
     </form>
 
     <p>Already have an account?
     <a href="{{ url_for('login') }}">Login</a></p>
+
 </div>
 
+""" + PWA_SCRIPT + """
 </body>
 </html>
 """
@@ -418,16 +497,20 @@ DASHBOARD_HTML = """
 <head>
 <title>Smart Group Report</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-""" + BASE_STYLE + """
+""" + PWA_HEAD + BASE_STYLE + """
 </head>
 <body>
 
 <div class="navbar">
+
     <strong>Smart Group Report</strong>
+
     <div>
         Welcome, {{ name }}
+
         <a href="{{ url_for('logout') }}">Logout</a>
     </div>
+
 </div>
 
 <div class="container">
@@ -441,6 +524,7 @@ DASHBOARD_HTML = """
     <h2>Dashboard</h2>
 
     <div class="stats">
+
         <div class="stat">
             <p>Total Messages</p>
             <h2>{{ total_messages }}</h2>
@@ -460,10 +544,13 @@ DASHBOARD_HTML = """
             <p>Payment Messages</p>
             <h2>{{ payment_count }}</h2>
         </div>
+
     </div>
 
     <div class="card">
+
         <h2>Import WhatsApp Chat</h2>
+
         <p>Upload a WhatsApp exported TXT file or paste your chat below.</p>
 
         <form action="{{ url_for('import_chat') }}"
@@ -474,18 +561,24 @@ DASHBOARD_HTML = """
             <input type="file" name="chat_file" accept=".txt">
 
             <label>Or paste chat messages</label>
+
             <textarea name="chat_text"
                       placeholder="Paste your WhatsApp chat here..."></textarea>
 
             <button type="submit">Import Messages</button>
+
         </form>
+
     </div>
 
     <div class="card">
+
         <h2>Import History</h2>
 
         {% if imports %}
+
         <table>
+
             <tr>
                 <th>Filename</th>
                 <th>Messages</th>
@@ -494,38 +587,61 @@ DASHBOARD_HTML = """
             </tr>
 
             {% for item in imports %}
+
             <tr>
+
                 <td>{{ item.filename }}</td>
                 <td>{{ item.total_messages }}</td>
                 <td>{{ item.created_at }}</td>
+
                 <td>
+
                     <form action="{{ url_for('delete_import', batch_id=item.batch_id) }}"
                           method="POST"
                           onsubmit="return confirm('Delete this import?')">
-                        <button class="danger" type="submit">Delete</button>
+
+                        <button class="danger" type="submit">
+                            Delete
+                        </button>
+
                     </form>
+
                 </td>
+
             </tr>
+
             {% endfor %}
+
         </table>
+
         {% else %}
+
         <p>No imports yet. Import your first chat above.</p>
+
         {% endif %}
+
     </div>
 
     <div class="card">
+
         <h2>Download Report</h2>
+
         <p>Download your messages and summary in Excel format.</p>
+
         <a class="btn" href="{{ url_for('export_excel') }}">
             Download Excel
         </a>
+
     </div>
 
     <div class="card">
+
         <h2>Recent Messages</h2>
 
         {% if recent_messages %}
+
         <table>
+
             <tr>
                 <th>Date</th>
                 <th>Sender</th>
@@ -534,20 +650,29 @@ DASHBOARD_HTML = """
             </tr>
 
             {% for item in recent_messages %}
+
             <tr>
                 <td>{{ item.message_date }}</td>
                 <td>{{ item.sender }}</td>
                 <td>{{ item.message }}</td>
                 <td>{{ item.category }}</td>
             </tr>
+
             {% endfor %}
+
         </table>
+
         {% else %}
+
         <p>No messages available.</p>
+
         {% endif %}
+
     </div>
 
 </div>
+
+""" + PWA_SCRIPT + """
 </body>
 </html>
 """
@@ -575,6 +700,7 @@ def signup():
         conn = get_db()
 
         try:
+
             conn.execute("""
                 INSERT INTO users (name, email, password, created_at)
                 VALUES (?, ?, ?, ?)
@@ -596,9 +722,11 @@ def signup():
             session["user_name"] = user["name"]
 
             flash("Account created successfully!")
+
             return redirect(url_for("index"))
 
         except sqlite3.IntegrityError:
+
             flash("This email is already registered.")
             return redirect(url_for("signup"))
 
@@ -641,7 +769,7 @@ def login():
 
 # ---------------- LOGOUT ROUTE ----------------
 
-@app.route("/logout")
+@app.route("/logout", methods=["GET", "POST"])
 def logout():
 
     session.clear()
@@ -663,12 +791,14 @@ def index():
 
     total_messages = conn.execute("""
         SELECT COUNT(*) AS count
-        FROM messages WHERE user_id = ?
+        FROM messages
+        WHERE user_id = ?
     """, (user_id,)).fetchone()["count"]
 
     total_imports = conn.execute("""
         SELECT COUNT(*) AS count
-        FROM imports WHERE user_id = ?
+        FROM imports
+        WHERE user_id = ?
     """, (user_id,)).fetchone()["count"]
 
     product_count = conn.execute("""
@@ -684,13 +814,15 @@ def index():
     """, (user_id,)).fetchone()["count"]
 
     imports = conn.execute("""
-        SELECT * FROM imports
+        SELECT *
+        FROM imports
         WHERE user_id = ?
         ORDER BY id DESC
     """, (user_id,)).fetchall()
 
     recent_messages = conn.execute("""
-        SELECT * FROM messages
+        SELECT *
+        FROM messages
         WHERE user_id = ?
         ORDER BY id DESC
         LIMIT 30
@@ -730,25 +862,31 @@ def import_chat():
             return redirect(url_for("index"))
 
         try:
+
             chat_text = uploaded_file.read().decode(
                 "utf-8-sig",
                 errors="replace"
             )
+
         except Exception:
+
             flash("Unable to read the uploaded file.")
             return redirect(url_for("index"))
 
     if not chat_text:
+
         flash("Please paste messages or upload a TXT file.")
         return redirect(url_for("index"))
 
     messages = parse_chat(chat_text)
 
     if not messages:
+
         flash(
             "No WhatsApp messages were detected. "
             "Please check the exported chat format."
         )
+
         return redirect(url_for("index"))
 
     user_id = session["user_id"]
@@ -757,6 +895,7 @@ def import_chat():
     conn = get_db()
 
     try:
+
         conn.execute("""
             INSERT INTO imports (
                 user_id, batch_id, filename,
@@ -798,6 +937,7 @@ def import_chat():
         )
 
     except Exception:
+
         conn.rollback()
         flash("Import failed. Please try again.")
 
@@ -875,6 +1015,7 @@ def export_excel():
     ])
 
     for item in messages:
+
         ws.append([
             item["message_date"],
             item["sender"],
@@ -892,7 +1033,6 @@ def export_excel():
     summary.append(["Smart Group Report Summary", "Value"])
     summary.append(["Total Messages", len(messages)])
     summary.append(["Total Imports", len(imports)])
-
     summary.append(["Category", "Message Count"])
 
     for category, count in category_counts.items():
@@ -908,27 +1048,31 @@ def export_excel():
     ])
 
     for item in imports:
+
         history.append([
             item["filename"],
             item["total_messages"],
             item["created_at"]
         ])
 
-    # Format all worksheets
+    # Format worksheets
     for sheet in workbook.worksheets:
 
         sheet.freeze_panes = "A2"
         sheet.auto_filter.ref = sheet.dimensions
 
         for cell in sheet[1]:
+
             cell.font = Font(
                 bold=True,
                 color="FFFFFF"
             )
+
             cell.fill = PatternFill(
                 fill_type="solid",
                 fgColor="0F766E"
             )
+
             cell.alignment = Alignment(
                 horizontal="center"
             )
@@ -936,12 +1080,15 @@ def export_excel():
         for column in sheet.columns:
 
             max_length = 0
+
             column_letter = get_column_letter(
                 column[0].column
             )
 
             for cell in column:
+
                 if cell.value is not None:
+
                     max_length = max(
                         max_length,
                         len(str(cell.value))
