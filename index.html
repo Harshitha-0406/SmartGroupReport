@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Group Report</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #0b1830;
+    --teal: #0d9488;
+    --light: #f3f7fa;
+    --white: #ffffff;
+    --text: #243247;
+    --muted: #718096;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+}
+
+/* WELCOME PAGE */
+
+#welcomePage {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #081426, #102b48);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    color: white;
+}
+
+.welcome-content {
+    max-width: 500px;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 25px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo svg {
+    width: 65px;
+    height: 65px;
+}
+
+.welcome-content h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.welcome-content .tagline {
+    color: #5eead4;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.welcome-content p {
+    color: #d1dce8;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.get-started {
+    border: none;
+    background: var(--teal);
+    color: white;
+    padding: 15px 38px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.get-started:hover {
+    background: #0f766e;
+}
+
+/* MAIN APPLICATION */
+
+#mainApp {
+    display: none;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 7%;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand span {
+    color: #5eead4;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #5eead4;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h2 {
+    font-size: 27px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.stat-card .number {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--teal);
+}
+
+/* SECTIONS */
+
+.section {
+    background: white;
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.section h3 {
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    border: 1px solid #d8e0e8;
+    border-radius: 9px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 15px 0;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    background: var(--teal);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #0f766e;
+}
+
+.btn-secondary {
+    background: var(--navy);
+}
+
+.btn-secondary:hover {
+    background: #18365c;
+}
+
+/* REPORTS */
+
+.report-card {
+    border: 1px solid #e4eaf0;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.report-info h4 {
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+
+.report-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* MESSAGE REVIEW */
+
+.message-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 16px;
+    margin-bottom: 13px;
+}
+
+.message-card p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.message-meta {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.priority {
+    display: inline-block;
+    background: #fff1dc;
+    color: #a45b00;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: var(--navy);
+    color: #cbd5e1;
+    padding: 20px;
+    font-size: 13px;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+    .welcome-content h1 {
+        font-size: 27px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    .report-card {
+        align-items: flex-start;
+    }
+
+    .container {
+        padding: 20px 13px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+<style>
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#081426,#102b48)}
+.auth-card{width:100%;max-width:460px;background:#fff;padding:34px;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.2)}
+.auth-card h1{color:#0b1830;font-size:28px;margin-bottom:8px}.auth-sub{color:#718096;margin-bottom:24px;line-height:1.5}
+.auth-card label{display:block;font-weight:600;margin:14px 0 7px;color:#243247}.auth-card input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+.auth-submit{width:100%;margin-top:22px;border:0;background:#0d9488;color:white;padding:13px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.auth-links{text-align:center;margin-top:20px;color:#64748b}.auth-links a{color:#0d9488;font-weight:bold;text-decoration:none}.auth-alert{background:#fff1f2;color:#9f1239;padding:11px;border-radius:8px;margin-bottom:12px}
+</style>
+{% if not session.get('user_id') %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>{% if auth_mode == 'signup' %}Create Your Account{% else %}Welcome Back!{% endif %}</h1>
+    <p class="auth-sub">Smart Group Report — Analyze • Organize • Export</p>
+    {% with notices = get_flashed_messages() %}
+      {% for notice in notices %}<div class="auth-alert">{{ notice }}</div>{% endfor %}
+    {% endwith %}
+    {% if auth_mode == 'signup' %}
+      <form method="POST" action="{{ url_for('signup') }}">
+        <label>Full Name</label><input type="text" name="full_name" autocomplete="name" required>
+        <label>Email Address</label><input type="email" name="email" autocomplete="email" required>
+        <label>Mobile Number</label><input type="tel" name="mobile" autocomplete="tel" required>
+        <label>Password</label><input type="password" name="password" minlength="8" autocomplete="new-password" required>
+        <label>Confirm Password</label><input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required>
+        <button class="auth-submit" type="submit">Create Account</button>
+      </form>
+      <div class="auth-links">Already have an account? <a href="{{ url_for('login') }}">Login</a></div>
+    {% else %}
+      <form method="POST" action="{{ url_for('login') }}">
+        <label>Email Address</label><input type="email" name="email" autocomplete="email" required>
+        <label>Password</label><input type="password" name="password" autocomplete="current-password" required>
+        <div style="text-align:right;margin-top:12px;"><a href="{{ url_for('forgot_password') }}" style="color:#0d9488;text-decoration:none;font-size:14px;">Forgot Password?</a></div>
+        <button class="auth-submit" type="submit">Login</button>
+      </form>
+      <div class="auth-links">Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a></div>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<!-- MAIN APPLICATION -->
+
+<div id="mainApp" style="display:block;">
+
+<header>
+    <div class="header-content">
+
+        <div class="brand">
+            Smart <span>Group Report</span>
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#upload">Upload</a>
+            <a href="#reports">Reports</a>
+            <a href="#review">Review</a>
+            <span style="color:#cbd5e1;">Hi, {{ session.get('user_name', 'User') }}</span>
+            <form action="{{ url_for('logout') }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn" style="padding:7px 12px;background:#dc2626;">Logout</button>
+            </form>
+        </nav>
+
+    </div>
+</header>
+
+
+<div class="container">
+
+    {% with notices = get_flashed_messages() %}
+      {% for notice in notices %}
+        <div style="background:#e0f2fe;color:#075985;padding:12px 16px;border-radius:8px;margin-bottom:15px;">{{ notice }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard">
+
+        <div class="page-heading">
+            <h2>Dashboard</h2>
+            <p>Manage your WhatsApp messages and reports.</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Important Messages</h3>
+                <div class="number">{{ messages|length }}</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>High Priority Messages</h3>
+                <div class="number">
+                    {% set high_count = namespace(value=0) %}
+                    {% for message in messages %}
+                        {% if message.priority == 'High' %}
+                            {% set high_count.value = high_count.value + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ high_count.value }}
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Imports</h3>
+                <div class="number">{{ batches|length }}</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UPLOAD SECTION -->
+
+    <section class="section" id="upload">
+
+        <h3>Import WhatsApp Messages</h3>
+
+        <p style="color:#718096; margin-bottom:18px;">
+            Paste your WhatsApp messages or upload an exported TXT file.
+        </p>
+
+        <form action="{{ url_for('import_messages') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label><strong>Paste WhatsApp Messages</strong></label>
+
+            <textarea
+                name="pasted_text"
+                placeholder="Paste your WhatsApp messages here..."
+            ></textarea>
+
+            <label><strong>Upload WhatsApp TXT File</strong></label>
+
+            <input
+                type="file"
+                name="chat_file"
+                accept=".txt"
+            >
+
+            <button type="submit" class="btn">
+                Import Messages
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- REPORTS SECTION -->
+
+    <section class="section" id="reports">
+
+        <h3>Import Reports</h3>
+
+        {% if batches %}
+
+            {% for batch in batches %}
+
+                <div class="report-card">
+
+                    <div class="report-info">
+
+                        <h4>Import Report {{ loop.index }}</h4>
+
+                        <p>
+                            Important Messages:
+                            {{ batch.important_count }}
+                        </p>
+
+                        <p>
+                            Total Messages Read:
+                            {{ batch.total_read }}
+                        </p>
+
+                        <p>
+                            Imported At:
+                            {{ batch.import_at }}
+                        </p>
+
+                        <p>
+                            Report Generated:
+                            {{ batch.report_generated_at }}
+                        </p>
+
+                    </div>
+
+                    <div>
+                        <a class="btn"
+                           href="{{ url_for('export', batch_id=batch.batch_id) }}">
+                            Download Excel
+                        </a>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No reports available. Import WhatsApp messages to create your first report.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- REVIEW SECTION -->
+
+    <section class="section" id="review">
+
+        <h3>Important Messages Review</h3>
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message-card">
+
+                    <p>
+                        <strong>Message:</strong>
+                        {{ message.message }}
+                    </p>
+
+                    <p class="message-meta">
+                        Sender: {{ message.sender }}
+                    </p>
+
+                    <p class="message-meta">
+                        Date: {{ message.message_date }}
+                    </p>
+
+                    <p class="message-meta">
+                        Time: 
+                    </p>
+
+                    <p class="message-meta">
+                        Category: {{ message.category }}
+                    </p>
+
+                    <span class="priority">
+                        {{ message.priority }} Priority
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No important messages available.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+
+<footer>
+    Smart Group Report | Analyze • Organize • Export
+</footer>
+
+</div>
+
+
+<script>
+
+function startApp() {
+
+    document.getElementById("welcomePage").style.display = "none";
+
+    document.getElementById("mainApp").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
+
+
+{% endif %}
+</body>
+</html>
